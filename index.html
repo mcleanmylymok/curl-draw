@@ -18,6 +18,37 @@
     <script src="packages/functions.js" defer></script>
   </head>
   <body>
-    <div id="sketch"></div>
+  <main>
+    <div id="sketch"></div> <!-- div that projects the sketch  -->
+
+    <!-- ui -->
+     <section class="ui">
+      <!-- Begin First UI group -->
+        <div class="ui__group">
+          <h3 class="ui__group-heading">What Shape Would You Like?</h3>
+          <div class="ui__group-button-group">
+            <button class="ui-btn" id="point">Point</button>
+            <button class="ui-btn" id="plane">Plane</button>
+            <button class="ui-btn" id="line">Line</button>
+            </div>
+          </div> <!-- End First button group  -->
+      <!-- Begin Second UI group -->
+        <div class="ui__group">
+          <h3 class="ui__group-heading"> Which Proportion Would You Like?</h3>
+          <div class="ui__group-button-group">
+            <button class="ui-btn" id="full">Full Sketch</button>
+            <button class="ui-btn" id="half">Half Sketch</button>
+            </div>
+          </div> <!-- End Second button group  -->
+      <!-- Begin Third UI group -->
+        <div class="ui__group">
+          <h3 class="ui__group-heading">Sketch Settings</h3>
+          <div class="ui__group-button-group">
+            <button class="ui-btn" id="together">Toggle Together Mode</button>
+            <button class="ui-btn" id="export">Export Sketch</button>
+            </div>
+          </div> <!-- End Third button group  -->
+     </section>
+  </main>    
   </body>
 </html>

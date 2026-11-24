@@ -90,5 +90,69 @@ function togetherLine(list) {
   }
   pop();
 }
+// together mode logic
+function togetherLogic() {
+   togetherState = !togetherState;
+    redraw();
+}
+// export
+function saveSketch() {
+    const filePrompt = prompt(
+      "What should we call your sketch, eh?",
+      "curl_art",
+    );
+    if (!filePrompt) return false;
 
+    const formatInput = prompt(
+      "What do you want to save your sketch as? Choose jpg, png,webp or pdf.",
+      "jpg",
+    );
+    if (formatInput === null) return false;
 
+    const formatPrompt = formatInput.toLowerCase();
+
+    if (!["png", "jpg", "webp", "pdf"].includes(formatPrompt)) {
+      alert("Please choose jpg, png, webp, or pdf.");
+      return false;
+    }
+
+    if (formatPrompt === "pdf") {
+      saveCanvasAsPdf(filePrompt.trim());
+    } else {
+      saveCanvas(filePrompt.trim(), formatPrompt);
+    }
+  
+}
+// ui Config
+function uiSetup() {
+  // point/line/plane
+  document.getElementById("point").addEventListener("click", () => {
+    setRockShape("c")
+  })
+
+  document.getElementById("line").addEventListener("click", () => {
+    setRockShape("l")
+  })
+
+  document.getElementById("plane").addEventListener("click", () => {
+    setRockShape("r")
+  })
+
+  // proportions 
+  document.getElementById("full").addEventListener("click", () =>{
+    selectedProps = "full";
+  })
+  document.getElementById("half").addEventListener("click", () =>{
+    selectedProps = "half";
+  })
+
+  // export + together mode
+  document.getElementById("together").addEventListener("click", () => {
+    togetherLogic();
+  })
+
+  document.getElementById("export").addEventListener("click", () => {
+    saveSketch();
+
+  })
+} 

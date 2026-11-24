@@ -27,3 +27,5 @@ let shapeKey = "c";
 
 // together for together mode
 let togetherState = false;
+
+let selectedProps = "full"; 

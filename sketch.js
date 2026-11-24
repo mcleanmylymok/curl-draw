@@ -11,7 +11,7 @@ function setup() {
   );
   cy = random(houseRadius, height - houseRadius);
   rockList = createRocks(15);
-
+  uiSetup();
   noLoop();
 }
 
@@ -37,6 +37,15 @@ function draw() {
   // drawing rocks
   drawRocks(rockList, rockD);
 }
+// function that applies the rock shape
+function setRockShape(shape) {
+  const count = selectedProps === "full" ? rockList.length : Math.floor(rockList.length / 2);
+  for (let i = 0; i < count; i++) {
+    rockList[i].shape = shape;
+  }
+  redraw();
+}
+// interactivity 
 function keyPressed() {
   const currentKey = key;
 
@@ -66,36 +75,11 @@ function keyPressed() {
 
   // Keep E as the export key.
   if (currentKey.toLowerCase() === "e") {
-    const filePrompt = prompt(
-      "What should we call your sketch, eh?",
-      "curl_art",
-    );
-    if (!filePrompt) return false;
-
-    const formatInput = prompt(
-      "What do you want to save your sketch as? Choose jpg, png,webp or pdf.",
-      "jpg",
-    );
-    if (formatInput === null) return false;
-
-    const formatPrompt = formatInput.toLowerCase();
-
-    if (!["png", "jpg", "webp", "pdf"].includes(formatPrompt)) {
-      alert("Please choose jpg, png, webp, or pdf.");
-      return false;
-    }
-
-    if (formatPrompt === "pdf") {
-      saveCanvasAsPdf(filePrompt.trim());
-    } else {
-      saveCanvas(filePrompt.trim(), formatPrompt);
-    }
+    saveSketch();
   }
-
   // keyboard logic for together Mode
   if (currentKey.toLowerCase() === "t") {
-    togetherState = !togetherState;
-    redraw();
+   togetherLogic();
     return false;
   }
 }
