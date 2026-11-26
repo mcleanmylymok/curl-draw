@@ -1,0 +1,116 @@
+/* 
+  This is a reset that controls the entire website 
+*/
+@layer champ-reset, custom-reset;
+
+@layer custom-reset {
+  /* Add your custom reset styles here */
+}
+@layer champ-reset {
+  /* Universal selector reset */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Prevent font size inflation */
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    font-family: var(--ff-body);
+  }
+
+  /* Body Tag Defaults */
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background: var(--body-color);
+  }
+
+  /* Removing Bottom Margins from elements */
+  
+  h3 {
+    margin-block-end: 0;
+  }
+
+  /* Removing Margin on various elements */
+
+  
+  h3 {
+    margin: 0;
+  }
+
+  /* Balance text wrapping on headings */
+  
+  h3 {
+    text-wrap: balance;
+    text-wrap: pretty;
+  }
+  /* Line heights  */
+  
+  h3 {
+    font-family: var(--ff-headings);
+    line-height: var(--lh-headings);
+  }
+  /* Font Sizes */
+  h3 {
+    font-size: var(--fs-h3);
+  }
+
+  /* Paragraph Styles */
+
+  /* List styles */
+  /* Default section padding */
+  section {
+    padding-block: var(--section-padding-md);
+    padding-inline: var(--gutter);
+  }
+
+  /* Link defaults  */
+
+  /* Images */
+
+  /* custom selecton color  */
+  ::selection {
+    background: var(--selection-bg-color);
+    color: var(--selection-text-color);
+  }
+  /* Custom scrollbar styles */
+  ::-webkit-scrollbar {
+    inline-size: var(--scrollbar-size);
+    block-size: var(--scrollbar-size);
+    background: var(--scrollbar-color);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-track-color);
+    border-radius: var(--scrollbar-border-radius);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Inherit fonts for inputs and buttons */
+  
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  /* Taking away the border and padding from feildset elements  */
+
+  /* Mzing form elements (inputs, textareas) full width */
+  /* Make sure textareas without a rows attribute are not tiny */
+
+  /* Global responsive behaviors */
+  @media (max-width: 768px) {
+    
+    h3 {
+      text-align: left;
+    }
+  }
+}

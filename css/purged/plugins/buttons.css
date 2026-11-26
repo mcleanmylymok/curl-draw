@@ -1,0 +1,42 @@
+/* 
+    This is the ChampCSS buttons plugin. It is used to easily create button content through a variety of variants and styles. NOTE: this plugin has a lot of classes, so if you're using a certain style as a default, you might want to consider baking it into the standard .standard-btn class.
+    The content in this file is layered under the `chapmp-btns` layer, which is a custom layer for ChampCSS. This allows you to easily override the styles in your own CSS files if needed.
+
+    Here's a brief overview of how this plugin works:
+    - The `.standard-btn` class is the base class for all buttons. It includes the default styles for buttons.
+    - The `.btn-secondary` class is a variant of the `.standard-btn` class. It includes the styles for secondary buttons.The same qoes for the `.btn-tertiary` and `.btn-neutral` classes.
+    - The `.btn-outline-primary`, `.btn-outline-secondary`, `.btn-outline-tertiary`, and `.btn-outline-neutral` classes are used to create outlined buttons. They include the styles for outlined buttons.
+    - The `.btn-radius-block`, `.btn-radius-pill`, `.btn-size-sm`, and `.btn-size-lg` classes are utility classes that can be used to change the border radius and size of buttons.
+
+*/
+/* Initiating layers */
+@layer champ-btns, custom-btns;
+@layer custom-btns {
+  /* Custom button classes, or overrides go here */
+}
+
+@layer chapmp-btns {
+  .standard-btn {
+    background-color: var(--primary-btn-bg);
+    color: var(--primary-btn-color);
+    padding: var(--primary-btn-padding);
+    font-weight: var(--primary-btn-font-weight);
+    border-radius: var(--primary-btn-radius);
+    transition: var(--primary-btn-animation);
+
+    &:hover,
+    &:focus {
+      background-color: var(--primary-btn-hover-bg);
+    }
+  }
+
+  /* variants */
+  /* Outlines */
+  /* Automatic button styling  */
+  [class$="-btn"] {
+    padding: var(--btn-padding);
+    font-weight: var(--btn-font-weight);
+    border-radius: var(--btn-radius);
+    transition: var(--btn-animation);
+  }
+}

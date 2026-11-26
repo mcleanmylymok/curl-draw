@@ -1,0 +1,31 @@
+/* 
+    The card plug-in is used to help style and maintain card content across the site.
+    It provides a consistent look and feel for card elements, ensuring they are visually appealing and functional.
+    Each utility class is backed by the card variables in the library, and can be easily customized. to your needs.
+
+    here is how it works:
+    - add a class of " standard card" to the containing block, and add the following classes to the child elements:
+    - .standard-card-heading - for the card title
+    - .standard-card-body - for the card paragraph text
+    - .standard-card-cta - for the card call to action button
+
+    There are also additional modifier classes available for customization:
+    - .standard-card--secondary - for a secondary card style
+    - .standard-card--tertiary - for a tertiary card style
+    - .card-size--sm - for a small card size
+    - .card-size--lg - for a large card size
+    - .card-radius--sm - for a small card radius
+    - .card-radius--block - for no card radius
+    - .card-radius--lg - for a large card radius
+    
+    - .standard-card-lead - for a lead element, which is styled to be uppercase and bold. This is completely optional.
+*/
+
+/* Initiating layers */
+@layer champ-cards, card-extras, custom-cards;
+
+@layer custom-cards {
+  /* Custom card classes, or overrides go here */
+}
+
+/* Modifier Classes */

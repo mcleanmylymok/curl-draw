@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "build:css": "node scripts/purge-css.js"
+  },
+  "devDependencies": {
+    "purgecss": "^9.1.0"
+  }
+}
