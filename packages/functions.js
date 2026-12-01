@@ -51,27 +51,6 @@ function drawRocks(list, size) {
     } 
   }
 }
-// calculates distance from segment
-function distToSegment(px, py, x1, y1, x2, y2) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-
-  if (dx === 0 && dy === 0) {
-    return dist(px, py, x1, y1);
-  }
-
-  const t = constrain(
-    ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy),
-    0,
-    1,
-  );
-
-  const closestX = x1 + t * dx;
-  const closestY = y1 + t * dy;
-
-  return dist(px, py, closestX, closestY);
-}
-
 // together
 function togetherLine(list) {
   push();
@@ -119,7 +98,7 @@ function saveSketch() {
 }
 // ui Config
 function uiSetup() {
-  // point/line/plane
+  // point/plane
   document.getElementById("point").addEventListener("click", () => {
     setRockShape("c")
   })
