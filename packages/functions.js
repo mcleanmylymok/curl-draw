@@ -37,11 +37,13 @@ function createRocks(num) {
 }
 
 // drawRocks
-function drawRocks(list, size) {
+function drawRocks(list) {
   noStroke();
 
   for (let r of list) {
     fill(r.clr);
+
+    const size = getElementSize(r);
 
     // logic for changing shapes
     if (r.shape === "c") {
@@ -95,6 +97,20 @@ function saveSketch() {
       saveCanvas(filePrompt.trim(), formatPrompt);
     }
   
+}
+
+// getElementSize
+function getElementSize(element) {
+  const distance = dist(element.x, element.y, cx, cy);
+  const maxDistance = Math.max(
+    dist(cx, cy, 0, 0),
+    dist(cx, cy, width, 0),
+    dist(cx, cy, 0, height),
+    dist(cx, cy, width, height),
+  );
+  const depth = Math.sqrt(constrain(distance / maxDistance, 0, 1));
+
+  return rockD * map(depth, 0, 1, 0.75, 3.5);
 }
 // ui Config
 function uiSetup() {

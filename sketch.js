@@ -35,17 +35,20 @@ function draw() {
   }
 
   // drawing rocks
-  drawRocks(rockList, rockD);
+  drawRocks(rockList);
 }
 // function that applies the rock shape
 function setRockShape(shape) {
-  const count = selectedProps === "full" ? rockList.length : Math.floor(rockList.length / 2);
+  const count =
+    selectedProps === "full"
+      ? rockList.length
+      : Math.floor(rockList.length / 2);
   for (let i = 0; i < count; i++) {
     rockList[i].shape = shape;
   }
   redraw();
 }
-// interactivity 
+// interactivity
 function keyPressed() {
   const currentKey = key;
 
@@ -79,7 +82,7 @@ function keyPressed() {
   }
   // keyboard logic for together Mode
   if (currentKey.toLowerCase() === "t") {
-   togetherLogic();
+    togetherLogic();
     return false;
   }
 }
@@ -89,12 +92,13 @@ function mousePressed() {
   for (let i = rockList.length - 1; i >= 0; i--) {
     let r = rockList[i];
     let hit = false;
-
     if (r.shape === "c") {
-      hit = dist(mouseX, mouseY, r.x, r.y) < rockD / 2;
+      hit = dist(mouseX, mouseY, r.x, r.y) < getElementSize(r) / 2;
     } else if (r.shape === "r") {
-      hit = abs(mouseX - r.x) < rockD / 2 && abs(mouseY - r.y) < rockD / 2;
-    } 
+      const size = getElementSize(r);
+
+      hit = abs(mouseX - r.x) < size / 2 && abs(mouseY - r.y) < size / 2;
+    }
     //  checking hit
     if (hit) {
       dragged = r;
