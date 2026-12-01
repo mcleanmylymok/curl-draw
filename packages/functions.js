@@ -48,13 +48,7 @@ function drawRocks(list, size) {
       circle(r.x, r.y, size);
     } else if (r.shape === "r") {
       square(r.x - size / 2, r.y - size / 2, size);
-    } else if (r.shape === "l") {
-      push();
-      stroke(r.clr);
-      strokeWeight(16);
-      line(r.x, r.y, r.x * 0.5, r.y * 0.5);
-      pop();
-    }
+    } 
   }
 }
 // calculates distance from segment
@@ -130,9 +124,6 @@ function uiSetup() {
     setRockShape("c")
   })
 
-  document.getElementById("line").addEventListener("click", () => {
-    setRockShape("l")
-  })
 
   document.getElementById("plane").addEventListener("click", () => {
     setRockShape("r")

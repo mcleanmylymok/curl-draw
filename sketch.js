@@ -50,7 +50,7 @@ function keyPressed() {
   const currentKey = key;
 
   // Uppercase applies the shape to every rock.
-  if (["C", "R", "L"].includes(currentKey)) {
+  if (["C", "R"].includes(currentKey)) {
     const shape = currentKey.toLowerCase();
 
     for (const rock of rockList) {
@@ -62,7 +62,7 @@ function keyPressed() {
   }
 
   // Lowercase applies the shape to the first half.
-  if (["c", "r", "l"].includes(currentKey)) {
+  if (["c", "r"].includes(currentKey)) {
     const halfCount = Math.floor(rockList.length / 2);
 
     for (let i = 0; i < halfCount; i++) {
@@ -94,10 +94,7 @@ function mousePressed() {
       hit = dist(mouseX, mouseY, r.x, r.y) < rockD / 2;
     } else if (r.shape === "r") {
       hit = abs(mouseX - r.x) < rockD / 2 && abs(mouseY - r.y) < rockD / 2;
-    } else if (r.shape === "l") {
-      hit = distToSegment(mouseX, mouseY, r.x, r.y, r.x * 0.5, r.y * 0.5) < 15;
-    }
-
+    } 
     //  checking hit
     if (hit) {
       dragged = r;
