@@ -70,6 +70,17 @@
   }
 
   /* Link defaults  */
+  a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--black);
+  }
+  a:focus,
+  a:focus-within {
+    border: 0;
+    border: var(--site-focus-style);
+    border-radius: var(--site-focus-radius);
+  }
 
   /* Images */
 
@@ -95,7 +106,7 @@
     }
   }
   /* Inherit fonts for inputs and buttons */
-  
+  input,
   button {
     font-family: inherit;
     font-size: inherit;
@@ -104,6 +115,9 @@
   /* Taking away the border and padding from feildset elements  */
 
   /* Mzing form elements (inputs, textareas) full width */
+  input {
+    width: 100%;
+  }
   /* Make sure textareas without a rows attribute are not tiny */
 
   /* Global responsive behaviors */

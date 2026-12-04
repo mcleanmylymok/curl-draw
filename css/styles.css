@@ -1,3 +1,7 @@
+/* changing the primary app colour */
+:root {
+  --primary: oklch(31.96% 0.0632 242.07);
+}
 /* basic UI styling  ÷ */
 .ui__controls {
   display: grid;

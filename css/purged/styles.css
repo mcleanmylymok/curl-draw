@@ -1,16 +1,21 @@
+/* changing the primary app colour */
+:root {
+  --primary: oklch(31.96% 0.0632 242.07);
+}
 /* basic UI styling  ÷ */
 .ui__controls {
-    display: grid;
-    gap: var(--gap-md);
-
-        grid-template-columns: var(--grid-2-static);
-    }
+  display: grid;
+  gap: var(--gap-lg);
+  grid-template-columns: var(--grid-2-static);
+}
 
 .ui__group {
-    display: grid;
-    gap: var(--gap-sm);
+  display: grid;
+  gap: var(--gap-sm);
 }
 
 .ui__group-heading {
-    font-size: var(--fs-h4);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
 }
+
