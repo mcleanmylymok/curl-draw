@@ -28,4 +28,7 @@ let shapeKey = "c";
 // together for together mode
 let togetherState = false;
 
-let selectedProps = "full"; 
+let selectedProps = "full"
+
+// default buzzer shape
+let buzzerShape = "c"; 

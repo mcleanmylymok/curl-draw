@@ -24,6 +24,13 @@
     <div class="container ui__inner">
       <div id="sketch"></div> <!-- div that projects the sketch  -->
         <div class="ui__controls">
+          <!-- begin slider UI group -->
+           <div class="ui__group">
+            <label for="rock-count" class="ui__group-heading">
+              How Many Rocks Would You Like? <Output id="rock-count-value">15</Output>
+            </label>
+            <input id="rock-count" class="ui__slider" type="range" min="1" max="20" value="15"/>
+           </div>
           <!-- Begin First UI group -->
             <div class="ui__group">
               <h3 class="ui__group-heading">What Shape Would You Like?</h3>

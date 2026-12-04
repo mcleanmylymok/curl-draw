@@ -1,10 +1,17 @@
 // === FUNCTIONS ===
 
 // buzzer function
-function buzzer(colour, size) {
+function buzzer(colour, size, shape) {
   noStroke();
   fill(colour);
-  circle(cx, cy, houseDiam * size);
+
+  const diam = houseDiam * size;
+
+  if (shape === "r") {
+    square(cx - diam / 2, cy - diam / 2, diam);
+  } else {
+    circle(cx, cy, diam);
+  }
 }
 
 // boards function
@@ -19,7 +26,7 @@ function boards(boardThickness, boardBg) {
 }
 
 // createRocks
-function createRocks(num) {
+function createRocks(num, startIndex = 0) {
   let list = [];
 
   for (let i = 0; i < num; i++) {
@@ -29,7 +36,7 @@ function createRocks(num) {
     list.push({
       x: cx + cos(angle) * distance,
       y: cy + sin(angle) * distance,
-      clr: i % 2 === 0 ? oppositionRockClr : homeTeamRock,
+      clr: (startIndex + i) % 2 === 0 ? oppositionRockClr : homeTeamRock,
       shape: "c",
     });
   }
@@ -50,7 +57,7 @@ function drawRocks(list) {
       circle(r.x, r.y, size);
     } else if (r.shape === "r") {
       square(r.x - size / 2, r.y - size / 2, size);
-    } 
+    }
   }
 }
 // together
@@ -67,36 +74,32 @@ function togetherLine(list) {
 }
 // together mode logic
 function togetherLogic() {
-   togetherState = !togetherState;
-    redraw();
+  togetherState = !togetherState;
+  redraw();
 }
 // export
 function saveSketch() {
-    const filePrompt = prompt(
-      "What should we call your sketch, eh?",
-      "curl_art",
-    );
-    if (!filePrompt) return false;
+  const filePrompt = prompt("What should we call your sketch, eh?", "curl_art");
+  if (!filePrompt) return false;
 
-    const formatInput = prompt(
-      "What do you want to save your sketch as? Choose jpg, png,webp or pdf.",
-      "jpg",
-    );
-    if (formatInput === null) return false;
+  const formatInput = prompt(
+    "What do you want to save your sketch as? Choose jpg, png,webp or pdf.",
+    "jpg",
+  );
+  if (formatInput === null) return false;
 
-    const formatPrompt = formatInput.toLowerCase();
+  const formatPrompt = formatInput.toLowerCase();
 
-    if (!["png", "jpg", "webp", "pdf"].includes(formatPrompt)) {
-      alert("Please choose jpg, png, webp, or pdf.");
-      return false;
-    }
+  if (!["png", "jpg", "webp", "pdf"].includes(formatPrompt)) {
+    alert("Please choose jpg, png, webp, or pdf.");
+    return false;
+  }
 
-    if (formatPrompt === "pdf") {
-      saveCanvasAsPdf(filePrompt.trim());
-    } else {
-      saveCanvas(filePrompt.trim(), formatPrompt);
-    }
-  
+  if (formatPrompt === "pdf") {
+    saveCanvasAsPdf(filePrompt.trim());
+  } else {
+    saveCanvas(filePrompt.trim(), formatPrompt);
+  }
 }
 
 // getElementSize
@@ -116,29 +119,48 @@ function getElementSize(element) {
 function uiSetup() {
   // point/plane
   document.getElementById("point").addEventListener("click", () => {
-    setRockShape("c")
-  })
-
+    setRockShape("c");
+  });
 
   document.getElementById("plane").addEventListener("click", () => {
-    setRockShape("r")
-  })
+    setRockShape("r");
+  });
 
-  // proportions 
-  document.getElementById("full").addEventListener("click", () =>{
+  // proportions
+  document.getElementById("full").addEventListener("click", () => {
     selectedProps = "full";
-  })
-  document.getElementById("half").addEventListener("click", () =>{
+  });
+  document.getElementById("half").addEventListener("click", () => {
     selectedProps = "half";
-  })
+  });
 
   // export + together mode
   document.getElementById("together").addEventListener("click", () => {
     togetherLogic();
-  })
+  });
 
   document.getElementById("export").addEventListener("click", () => {
     saveSketch();
+  });
 
-  })
-} 
+  // Slider logic for bit manipulation
+  const rockCountInput = document.getElementById("rock-count");
+  const rockCountValue = document.getElementById("rock-count-value");
+
+  rockCountInput.addEventListener("input", () => {
+    const newCount = Number(rockCountInput.value);
+    rockCountValue.textContent = newCount;
+
+    if (newCount > rockList.length) {
+      const amountToAdd = newCount - rockList.length;
+      rockList.push(...createRocks(amountToAdd, rockList.length));
+    } else if (newCount < rockList.length) {
+      rockList.length = newCount;
+
+      if (dragged && !rockList.includes(dragged)) {
+        dragged = null;
+      }
+    }
+    redraw();
+  });
+}

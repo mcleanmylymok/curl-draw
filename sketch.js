@@ -5,9 +5,16 @@ function setup() {
   houseDiam = 300;
   const houseRadius = houseDiam / 2;
   const boardThickness = 40;
+
+  // setting a boundary so that the house never torches the boards
+  const houseOutlineSize = 50;
+  const houseBoundry = 15;
+  const houseInnerRadius = houseRadius + houseOutlineSize / 2;
+
+  // randomzing the position on the ring on each page load
   cx = random(
-    boardThickness + houseRadius,
-    width - boardThickness - houseRadius,
+    boardThickness + houseRadius + houseBoundry,
+    width - boardThickness - houseRadius - houseBoundry,
   );
   cy = random(houseRadius, height - houseRadius);
   rockList = createRocks(15);
@@ -27,7 +34,7 @@ function draw() {
   circle(cx, cy, houseDiam);
 
   // buzzer
-  buzzer(buzzerClr, 0.5);
+  buzzer(buzzerClr, 0.5, buzzerShape);
 
   // together logic
   if (togetherState) {
@@ -43,6 +50,7 @@ function setRockShape(shape) {
     selectedProps === "full"
       ? rockList.length
       : Math.floor(rockList.length / 2);
+  buzzerShape = shape;
   for (let i = 0; i < count; i++) {
     rockList[i].shape = shape;
   }
@@ -55,6 +63,7 @@ function keyPressed() {
   // Uppercase applies the shape to every rock.
   if (["C", "R"].includes(currentKey)) {
     const shape = currentKey.toLowerCase();
+    buzzerShape = shape;
 
     for (const rock of rockList) {
       rock.shape = shape;
@@ -66,6 +75,7 @@ function keyPressed() {
 
   // Lowercase applies the shape to the first half.
   if (["c", "r"].includes(currentKey)) {
+    buzzerShape = currentKey;
     const halfCount = Math.floor(rockList.length / 2);
 
     for (let i = 0; i < halfCount; i++) {
